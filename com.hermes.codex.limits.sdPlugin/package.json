@@ -1,0 +1,10 @@
+{
+  "name": "redragon-codex-limits",
+  "version": "0.2.3",
+  "license": "MIT",
+  "private": true,
+  "type": "commonjs",
+  "engines": { "node": ">=20.8.1" },
+  "scripts": { "test": "node --test ../test/*.test.js" },
+  "dependencies": { "ws": "8.23.4" }
+}

@@ -1,0 +1,38 @@
+{
+  "Actions": [
+    {
+      "UUID": "com.hermes.codex.limits.short",
+      "Name": "Codex — 5 hours",
+      "Icon": "static/short.png",
+      "Tooltip": "Remaining 5-hour allowance. Press to refresh.",
+      "Controllers": ["Keypad"],
+      "States": [{"Image":"static/short.png", "TitleAlignment":"middle", "FontSize":"10"}],
+      "PropertyInspectorPath": "propertyInspector/index.html",
+      "UserTitleEnabled": false,
+      "SupportedInMultiActions": false
+    },
+    {
+      "UUID": "com.hermes.codex.limits.week",
+      "Name": "Codex — 7 days",
+      "Icon": "static/week.png",
+      "Tooltip": "Remaining weekly allowance. Press to refresh.",
+      "Controllers": ["Keypad"],
+      "States": [{"Image":"static/week.png", "TitleAlignment":"middle", "FontSize":"10"}],
+      "PropertyInspectorPath": "propertyInspector/index.html",
+      "UserTitleEnabled": false,
+      "SupportedInMultiActions": false
+    }
+  ],
+  "SDKVersion": 3,
+  "Name": "Codex Limits",
+  "Author": "Hermes",
+  "Icon": "static/short.png",
+  "CodePathWin": "plugin/index.js",
+  "Description": "Remaining ChatGPT/Codex subscription allowance via the local Codex CLI.",
+  "Category": "Codex Limits",
+  "CategoryIcon": "static/short.png",
+  "Version": "0.2.3",
+  "OS": [{"Platform":"windows", "MinimumVersion":"10"}],
+  "Software": {"MinimumVersion":"3.10.188.226"},
+  "Nodejs": {"Version":"20"}
+}

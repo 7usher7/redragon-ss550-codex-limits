@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src ws://127.0.0.1:*;">
+<title>Codex Limits · Appearance</title>
+<style>
+:root { color-scheme: dark; font: 13px/1.35 system-ui, sans-serif; color: #e7edf5; background: #23252a; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 12px; }
+main { max-width: 470px; margin: auto; }
+h1 { margin: 0 0 4px; font-size: 15px; font-weight: 650; }
+p { margin: 0; color: #aeb8c7; }
+fieldset { display: grid; gap: 9px; margin: 11px 0 0; padding: 0; border: 0; }
+.row { display: grid; grid-template-columns: minmax(74px, .7fr) minmax(120px, 1.3fr); gap: 8px; align-items: center; }
+.row[hidden] { display: none; }
+.fields { display: grid; grid-template-columns: 31px minmax(59px, 1fr) auto; gap: 5px; }
+.text-fields { grid-template-columns: 31px minmax(59px, 1fr); }
+input, select, button { min-width: 0; height: 29px; font: inherit; color: inherit; border: 1px solid #525b6a; border-radius: 5px; background: #31353d; }
+input:not([type=color]), select, button { padding: 2px 6px; }
+input[type=color] { width: 100%; padding: 2px; cursor: pointer; }
+:focus-visible { outline: 2px solid #78c9ff; outline-offset: 1px; }
+button { cursor: pointer; }
+:disabled { opacity: .7; cursor: default; }
+#status { min-height: 18px; margin-top: 8px; font-size: 11px; }
+</style>
+<script defer src="inspector.js"></script>
+</head>
+<body><main>
+<h1>Key appearance</h1><p>Settings apply to this key only.</p>
+<fieldset id="options">
+<div class="row"><label for="design">Design</label><select id="design"><option value="bar">Bar · bottom</option><option value="bar-wide">Bar Wide · middle</option><option value="ring">Ring</option><option value="minimal">Minimal</option></select></div>
+<div class="row"><label for="font">Font</label><select id="font"><option value="pixel">Pixel</option><option value="rounded">Rounded</option><option value="mono">Mono</option></select></div>
+<div class="row"><label for="background">Background</label><div class="fields"><input id="background" type="color" value="#0a1a30"><input id="hex" type="text" placeholder="Default" aria-label="Background hex code" maxlength="7" autocomplete="off" spellcheck="false"><button id="reset" type="button">Reset</button></div></div>
+<div class="row"><label for="text-mode">Text color</label><select id="text-mode"><option value="default">Design default</option><option value="limit">By quota</option><option value="custom">Custom text</option></select></div>
+<div class="row" id="text-color-row" hidden><label for="text-picker">Custom color</label><div class="fields text-fields"><input id="text-picker" type="color" value="#ffffff"><input id="text-hex" type="text" value="#ffffff" aria-label="Text color hex code" maxlength="7" autocomplete="off" spellcheck="false"></div></div>
+<div class="row"><label for="heading-picker">5H / 7D color</label><div class="fields"><input id="heading-picker" type="color" value="#78beeb"><input id="heading-hex" type="text" placeholder="Inherit" aria-label="Heading color hex code" maxlength="7" autocomplete="off" spellcheck="false"><button id="heading-reset" type="button" title="Use the text color setting for the heading">Reset</button></div></div>
+</fieldset>
+<p id="status" role="status">Quota refreshes automatically every minute.</p>
+</main></body>
+</html>
